@@ -34,7 +34,7 @@ jobs:
           cd target/${{ matrix.target }}/release
           if [[ "${{ matrix.asset }}" == *.zip ]]; then 7z a "$GITHUB_WORKSPACE/${{ matrix.asset }}" ferrodo.exe >/dev/null
           else tar czf "$GITHUB_WORKSPACE/${{ matrix.asset }}" ferrodo; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}
